@@ -49,7 +49,7 @@ const PACKS: Readonly<Record<Exclude<LanguageCode, "en">, () => Promise<Language
   },
 };
 
-const ENGLISH_TEXT: AppText = { tagline: app.tagline, description: app.description, answer: app.answer, steps: app.steps, features: app.features, faq: app.faq };
+const ENGLISH_TEXT: AppText = { tagline: app.tagline, description: app.description, answer: app.answer, steps: app.steps, features: app.features, faq: app.faq, alsoIn: app.alsoIn };
 
 /** The app.config.ts texts of every language loaded so far. */
 const appTexts = new Map<LanguageCode, AppText>([["en", ENGLISH_TEXT]]);

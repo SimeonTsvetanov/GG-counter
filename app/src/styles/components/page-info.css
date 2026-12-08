@@ -1,5 +1,6 @@
 /* "About, how it works, FAQ" below the leaderboard: static HTML from scripts/static-page.ts (crawlers read
-   it before JavaScript), moved into the page by usePageInfo. Before the move it waits below the fold. */
+   it before JavaScript), moved into the page by usePageInfo. Before the move it waits below the fold. Its
+   last line links to Quizmage; the link is a `.text-button` (44 px target, the game screen's button.css). */
 @layer components {
   /* || Components: page info */
   .page-info {

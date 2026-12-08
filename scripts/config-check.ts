@@ -27,6 +27,18 @@ function countProblem(what: string, count: number, [min, max]: readonly [number,
 }
 
 /**
+ * Returns the problems of one language's Quizmage line: the lead names the app, the link text is not empty.
+ *
+ * @param where - the config path in the messages (`alsoIn`, `l10n.bg.alsoIn`).
+ */
+function alsoInProblems(alsoIn: AppText["alsoIn"], name: string, where: string): string[] {
+  return [
+    ...(alsoIn.lead.includes(name) ? [] : [`${where}.lead does not name the app`]),
+    ...(alsoIn.label.trim() === "" ? [`${where}.label is empty`] : []),
+  ];
+}
+
+/**
  * Returns the problems of the UI languages (app-shell → i18n §3): English first, no duplicates, and
  * every other language has its texts with the same number of steps, features and FAQ items.
  */
@@ -46,6 +58,7 @@ function languageProblems(app: AppConfig, l10n: ConfigContext["l10n"]): string[]
       if (text[part].length !== app[part].length) problems.push(`l10n.${lang}.${part}: ${String(text[part].length)} items, English has ${String(app[part].length)}`);
     }
     if (!text.answer.includes(app.name)) problems.push(`l10n.${lang}.answer does not name the app`);
+    problems.push(...alsoInProblems(text.alsoIn, app.name, `l10n.${lang}.alsoIn`));
   }
   return problems;
 }
@@ -69,6 +82,7 @@ export function configProblems(app: AppConfig, context: ConfigContext): string[]
     ...countProblem("faq", app.faq.length, [5, 7]),
     ...(HEX_COLOUR.test(app.accent) ? [] : [`colour "${app.accent}" is not #RRGGBB`]),
     ...(ISO_DATE.test(app.seo.contentUpdated) ? [] : [`seo.contentUpdated "${app.seo.contentUpdated}" is not YYYY-MM-DD`]),
+    ...alsoInProblems(app.alsoIn, app.name, "alsoIn"),
     ...languageProblems(app, context.l10n),
   ];
 }

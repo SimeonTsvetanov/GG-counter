@@ -4,6 +4,13 @@ All notable user-facing changes. Format: Keep a Changelog · SemVer.
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-08
+
+### Added
+- Below the frequently asked questions, a line says that GG Counter is also part of Quizmage, a free
+  toolkit for quiz and game nights, with a link to its score keeper. In Bulgarian the link opens
+  Quizmage in Bulgarian. The Privacy notice lists Quizmage among the linked sites.
+
 ## [1.2.5] - 2026-11-22
 
 ### Changed

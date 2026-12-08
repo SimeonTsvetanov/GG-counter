@@ -1,6 +1,6 @@
-<!-- From the forge template app-shell/templates/legal/privacy.md (legal-pages §2, 2026-11-07), filled for GG Counter and checked against the code on 2026-11-19 (PLAN T-10) and on 2026-11-20 (score history, PLAN T-15). Not legal advice. One bullet per layer the app really has. Placeholders are filled by scripts/legal.ts from app.config.ts. -->
+<!-- From the forge template app-shell/templates/legal/privacy.md (legal-pages §2, 2026-11-07), filled for GG Counter and checked against the code on 2026-11-19 (PLAN T-10) on 2026-11-20 (score history, PLAN T-15) and on 2026-12-08 (link to Quizmage). Not legal advice. One bullet per layer the app really has. Placeholders are filled by scripts/legal.ts from app.config.ts. -->
 
-**Privacy** — Last updated: 20 November 2026
+**Privacy** — Last updated: 8 December 2026
 
 - **Who is responsible:** {App} is made by Simeon Tsvetanov, {country} (contact: {email}). The
   players and scores you enter stay on your device and under your control only; where data
@@ -42,8 +42,8 @@
   your browser's language and the time — not your game or player names (you can see every detail
   before you send). A report from the
   error screen also contains the error message and where in the app's code it happened.
-- **Links to other sites:** links to GitHub, LinkedIn and Buy Me a Coffee open those sites,
-  which have their own privacy policies.
+- **Links to other sites:** links to GitHub, LinkedIn, Buy Me a Coffee and Quizmage (the
+  author's free quiz toolkit) open those sites, which have their own privacy policies.
 - **Hosting:** the site is hosted on GitHub Pages. GitHub logs visitor IP addresses for security
   purposes — see the GitHub Privacy Statement.
 

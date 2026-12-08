@@ -143,6 +143,8 @@ export function llmsTxt(app: AppConfig): string {
     ...app.faq.flatMap((item) => [`${item.q} ${item.a}`, ""]),
     `${app.name} has no API, no MCP server and no URL parameters: it runs only in the browser.`,
     "",
+    `Also available inside Quizmage: ${app.alsoIn.url}`,
+    "",
     "## Docs",
     `- [${app.name}](${app.url}): the app in the browser; installable, works offline after the first visit`,
     `- [Source code and README](${app.repo}): MIT licence`,

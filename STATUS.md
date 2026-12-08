@@ -1,6 +1,6 @@
 # STATUS — GG Counter
 
-**Updated:** 2026-11-22 (1.2.4 prepared: the game screen is a mini-app package for Quizzard, no visible change) · **Phase:** 1.2.3 live; Quizzard PLAN GG-01…GG-03 done locally, not pushed
+**Updated:** 2026-12-08 (1.2.6 on branch `claude/eager-bardeen-t8t7b7`: link to Quizmage) · **Phase:** 1.2.5 live
 
 ## Done
 - Migration (2026-11-19, PLAN T-01…T-12, T-14): characterization e2e, pnpm 12 + supply chain, workspace, `app.config.ts` as the
@@ -13,11 +13,11 @@
   with the app link (EN + BG); no pill, raised last-scored card, bigger score (52 px target, same card height). JS 123.8 KB.
 - Quizzard GG-01…03 (1.2.4): host seam; `packages/miniapp` behind the mini-app contract (history sheet + choice alerts lazy,
   JS 124.3 KB); e2e split `tests/e2e/miniapp` (38/project, also green against live 1.2.3) + `shell` (37); screens.json `scope`.
+- 1.2.6: the page text ends with a link to the score keeper in Quizmage (EN/BG address, static HTML, llms.txt; DECISIONS 2026-12-08).
 
 ## Next
-- Moni: "release approved" for 1.2.4 → push, deploy, check live, tag `v1.2.4` (Quizzard T-12 pins the submodule to it).
-- No release tags exist yet (`v1.0.0` … `v1.2.3`); Moni decides whether to tag the old ones too.
-- Forge `apps.json` entry (orchestrator). After the push: Docs → Wiki run — Moni enables Wikis + creates the first wiki page once.
+- Moni: merge 1.2.6 to `main` (deploys), check the link live in EN and BG.
+- Release tags: none yet (Moni decides). Forge `apps.json` entry (orchestrator). After the push: Docs → Wiki run — Moni enables Wikis + creates the first wiki page once.
 - Release gates (PLAN T-14): security-check 1 FAIL left — React DOM's own `innerHTML` in the bundle (library code;
   needs a forge-script allowlist); GitHub repo settings (Dependabot updates, private vulnerability reporting, ruleset on `main`).
 - Moni: `legal-reviewer` items (DECISIONS T-10). T-13 (Radix → Base UI) optional. Old keys: not before 2026-12-19 (PLAN §4).

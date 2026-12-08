@@ -59,4 +59,13 @@ describe("configProblems", () => {
     ]);
     expect(configProblems({ ...app, languages: ["en"] }, { packageVersion, l10n })).toEqual(["l10n.bg is not in languages"]);
   });
+
+  it("checks the Quizmage line of every language: the lead names the app, the link has text", () => {
+    const unnamed = { ...app.alsoIn, lead: "Also part of Quizmage:", label: " " };
+    expect(configProblems({ ...app, alsoIn: unnamed }, { packageVersion, l10n })).toEqual(["alsoIn.lead does not name the app", "alsoIn.label is empty"]);
+    expect(configProblems(app, { packageVersion, l10n: { bg: { ...l10n.bg, alsoIn: unnamed } } })).toEqual([
+      "l10n.bg.alsoIn.lead does not name the app",
+      "l10n.bg.alsoIn.label is empty",
+    ]);
+  });
 });

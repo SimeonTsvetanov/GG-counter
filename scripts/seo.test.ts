@@ -89,6 +89,10 @@ describe("llmsTxt", () => {
     for (const item of app.faq) expect(sections[0]).toContain(`${item.q} ${item.a}`);
   });
 
+  it("names the Quizmage page that has the same score keeper", () => {
+    expect(sections[0]).toContain("\nAlso available inside Quizmage: https://quizmage.com/score-keeper/\n");
+  });
+
   it("has only `- [name](url): note` lines under H2 sections", () => {
     for (const section of sections.slice(1)) {
       const lines = section.split("\n").slice(1).filter((l) => l.trim());

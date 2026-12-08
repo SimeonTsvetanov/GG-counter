@@ -3,9 +3,11 @@
 // leaderboard (the block it renders for the page, host-api `fillPageInfo`), so people see the text that
 // search engines index (seo-geo §4, mobile-first indexing).
 // The static HTML is English (one English URL, seo-geo §2); in the app the block follows the UI
-// language (PLAN T-09): headings from the dictionary, answer/steps/FAQ from app.config.ts `l10n`.
+// language (PLAN T-09): headings from the dictionary, answer/steps/FAQ and the Quizmage line (text and
+// address) from app.config.ts `l10n`.
 import { useLayoutEffect } from "react";
 import { appText, t, type LanguageCode, type MessageKey } from "../i18n";
+import type { AppText } from "../config";
 import { app } from "../config";
 
 /** Marker of the static block's wrapper in index.html (scripts/static-page.ts `pageInfoHtml`). */
@@ -35,6 +37,16 @@ function translate(section: Element): void {
   fill(section.querySelectorAll('[data-text="steps"] > li'), text.steps);
   fill(section.querySelectorAll('[data-text="faq"] summary'), text.faq.map((item) => item.q));
   fill(section.querySelectorAll('[data-text="faq"] details > p'), text.faq.map((item) => item.a));
+  translateAlsoIn(section, text.alsoIn);
+}
+
+/** Writes the Quizmage line in the active language: its link goes to the Quizmage page of that language. */
+function translateAlsoIn(section: Element, alsoIn: AppText["alsoIn"]): void {
+  fill(section.querySelectorAll('[data-text="also-in"] > span'), [alsoIn.lead]);
+  const link = section.querySelector<HTMLAnchorElement>('[data-text="also-in"] > a');
+  if (link === null) return;
+  link.textContent = alsoIn.label;
+  link.href = alsoIn.url;
 }
 
 /**

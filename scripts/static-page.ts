@@ -6,7 +6,8 @@
  * The block uses the component classes of app/src/styles/components/page-info.css and disclosure.css
  * (PLAN T-12). The app's `usePageInfo` hook moves the `<section>` below the leaderboard on mount, drops
  * `[data-static-only]` (the h1: the React header has its own) and translates the parts marked
- * `data-i18n` (en.ts keys) and `data-text` (app.config texts) — keep the markers in sync. The static
+ * `data-i18n` (en.ts keys) and `data-text` (app.config texts, also the Quizmage link's href) — keep the
+ * markers in sync. The static
  * HTML is English only: one English URL for crawlers (seo-geo §2, PLAN T-09).
  */
 import type { AppConfig } from "../app.config.ts";
@@ -34,7 +35,16 @@ function faqItems(app: AppConfig): string {
 }
 
 /**
- * Returns the static block that follows `#root`: h1, answer sentences, steps and FAQ. `#root` is
+ * Returns the Quizmage line (DECISIONS 2026-12-08): a plain crawlable link that opens in a new tab like the
+ * app's other outbound links. `.text-button` gives the link its 44 px tap target.
+ */
+function alsoInParagraph(app: AppConfig): string {
+  const { lead, label, url } = app.alsoIn;
+  return `<p data-text="also-in"><span>${escapeHtml(lead)}</span> <a class="text-button" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`;
+}
+
+/**
+ * Returns the static block that follows `#root`: h1, answer sentences, steps, FAQ and the Quizmage line. `#root` is
  * one screen tall before React mounts, so the block starts below the fold — no flash of text.
  */
 export function pageInfoHtml(app: AppConfig): string {
@@ -50,6 +60,7 @@ export function pageInfoHtml(app: AppConfig): string {
         <div data-text="faq" class="disclosures">
           ${faqItems(app)}
         </div>
+        ${alsoInParagraph(app)}
       </section>
     </div>`;
 }

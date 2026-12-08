@@ -20,6 +20,20 @@ export interface FaqItem {
 /** A UI language: English is the default and the fallback (app-shell → i18n). */
 export type LanguageCode = "en" | "bg";
 
+/**
+ * The one sentence at the end of the page text that links to Quizmage, the owner's quiz toolkit with this same
+ * score keeper (DECISIONS 2026-12-08): GG Counter stays its own site and points to the other answer to the
+ * same search. A plain link in the static HTML (crawlers) — no redirect, no canonical change.
+ */
+export interface AlsoInLink {
+  /** The words before the link, ending with a colon. */
+  readonly lead: string;
+  /** Descriptive link text (what the target is, not "click here"). */
+  readonly label: string;
+  /** The Quizmage page in this language. */
+  readonly url: `https://${string}`;
+}
+
 /** The page and Help texts of `app` in another UI language: same number of steps, features and FAQ items. */
 export interface AppText {
   readonly tagline: string;
@@ -28,6 +42,7 @@ export interface AppText {
   readonly steps: readonly string[];
   readonly features: readonly string[];
   readonly faq: readonly FaqItem[];
+  readonly alsoIn: AlsoInLink;
 }
 
 /** The fields of the PWA manifest that installed copies depend on (SPEC §4 — never change `id`). */
@@ -118,6 +133,8 @@ export interface AppConfig {
   readonly features: readonly string[];
   /** 5–7 real questions; each answer stands alone (names the app). */
   readonly faq: readonly FaqItem[];
+  /** The Quizmage line after the FAQ (static HTML, page text and llms.txt). */
+  readonly alsoIn: AlsoInLink;
   readonly shell: ShellConfig;
   readonly seo: {
     /** Search Console token for `google-site-verification`; null = no meta tag. */
@@ -141,7 +158,7 @@ export const app = {
     "GG Counter is a free score tracker for board-game nights: add up to 50 players, change scores with +1, −1 or any amount, and share the ranked leaderboard as text. GG Counter needs no account, works offline after the first visit and saves the game on your device only.",
   url: "https://simeontsvetanov.github.io/GG-counter/",
   repo: "https://github.com/SimeonTsvetanov/GG-counter",
-  version: "1.2.5",
+  version: "1.2.6",
   languages: ["en", "bg"],
   accent: "#1F4ED8",
   author: {
@@ -160,6 +177,11 @@ export const app = {
   steps: stepsEn,
   features: featureNamesEn,
   faq: faqEn,
+  alsoIn: {
+    lead: "GG Counter is also part of Quizmage, a free toolkit for quiz and game nights:",
+    label: "score keeper in Quizmage",
+    url: "https://quizmage.com/score-keeper/",
+  },
   shell: {
     menu: [
       { id: "use", items: ["help", "settings", "whats-new"] },
@@ -171,7 +193,7 @@ export const app = {
     buyMeACoffee: "https://buymeacoffee.com/simeontsvetanov",
     moreTools: "https://github.com/SimeonTsvetanov?tab=repositories&q=simeonts-microapp",
   },
-  seo: { googleVerification: null, contentUpdated: "2026-11-19" },
+  seo: { googleVerification: null, contentUpdated: "2026-12-08" },
 } as const satisfies AppConfig;
 
 /**
@@ -190,5 +212,10 @@ export const l10n = {
     steps: stepsBg,
     features: featureNamesBg,
     faq: faqBg,
+    alsoIn: {
+      lead: "GG Counter е част и от Quizmage — безплатен набор от инструменти за вечери с куизове и игри:",
+      label: "броене на точки в Quizmage",
+      url: "https://quizmage.com/bg/score-keeper/",
+    },
   },
 } as const satisfies Readonly<Record<Exclude<LanguageCode, "en">, AppText>>;

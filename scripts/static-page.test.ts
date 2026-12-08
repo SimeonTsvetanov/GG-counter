@@ -30,12 +30,25 @@ describe("pageInfoHtml", () => {
     }
   });
 
+  it("ends with the Quizmage line: a plain followed link that opens in a new tab (DECISIONS 2026-12-08)", () => {
+    expect(html).toMatch(/<\/div>\s*<p data-text="also-in"><span>GG Counter is also part of Quizmage, a free toolkit for quiz and game nights:<\/span> <a [^>]+>score keeper in Quizmage<\/a><\/p>\s*<\/section>/);
+    expect(html).toContain('<a class="text-button" href="https://quizmage.com/score-keeper/" target="_blank" rel="noopener noreferrer">');
+    expect(html).not.toMatch(/nofollow|hreflang/);
+  });
+
   it("escapes config text", () => {
-    const tricky: AppConfig = { ...app, answer: "GG Counter <script>x</script>", faq: [{ q: "A & B?", a: "<b>Yes</b>" }] };
+    const tricky: AppConfig = {
+      ...app,
+      answer: "GG Counter <script>x</script>",
+      faq: [{ q: "A & B?", a: "<b>Yes</b>" }],
+      alsoIn: { lead: "GG Counter & co:", label: "<i>it</i>", url: 'https://x.test/?a="b"' },
+    };
     const escaped = pageInfoHtml(tricky);
     expect(escaped).toContain("GG Counter &lt;script&gt;x&lt;/script&gt;");
     expect(escaped).toContain("<summary>A &amp; B?</summary>");
     expect(escaped).not.toContain("<b>Yes</b>");
+    expect(escaped).toContain('<span>GG Counter &amp; co:</span> <a class="text-button" href="https://x.test/?a=&quot;b&quot;"');
+    expect(escaped).toContain(">&lt;i&gt;it&lt;/i&gt;</a>");
   });
 });
 
